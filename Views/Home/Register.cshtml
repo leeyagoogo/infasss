@@ -29,6 +29,12 @@
                     <input type="password" id="confirmPassword" class="form-control custom-input" placeholder="Confirm Password" />
                 </div>
                 <button id="register" type="button" class="btn login-btn w-100">SIGN UP</button>
+
+                <div class="d-flex gap-2 mt-3">
+                    <button id="viewBtn" type="button" class="btn btn-outline-secondary w-100">View</button>
+                    <button id="deleteBtn" type="button" class="btn btn-outline-danger w-100">Delete</button>
+                    <button id="updateBtn" type="button" class="btn btn-outline-primary w-100">Update</button>
+                </div>
             </form>
             <div class="text-center mt-4">
                 Already have an account?
@@ -50,23 +56,16 @@
         </div>
     </div>
 </div>
-
 @section Scripts {
     <script>
         $(document).ready(function () {
             $("#register").click(function () {
                 var pass = $("#password").val();
                 var confirm = $("#confirmPassword").val();
-
                 if (pass !== confirm) {
                     alert("Passwords do not match.");
                     return;
                 }
-
-                else{
-                    alert("Testing...")
-                }
-
                 $.ajax({
                     url: "/getUser",
                     method: "POST",
@@ -81,6 +80,58 @@
                     },
                     error: function (xhr) {
                         alert("Registration failed");
+                    }
+                });
+            });
+
+            $("#viewBtn").click(function () {
+                $.ajax({
+                    url: "/Home/SelectAll",
+                    method: "POST",
+                    data: {
+                        "tablename": "User"
+                    },
+                    success: function (response) {
+                        alert(response);
+                    },
+                    error: function (xhr) {
+                        alert("View failed");
+                    }
+                });
+            });
+
+            $("#deleteBtn").click(function () {
+                $.ajax({
+                    url: "/Home/Delete",
+                    method: "POST",
+                    data: {
+                        "tablename": "User",
+                        "condition": "UserID = 1"
+                    },
+                    success: function (response) {
+                        alert(response);
+                    },
+                    error: function (xhr) {
+                        alert("Delete failed");
+                    }
+                });
+            });
+
+            $("#updateBtn").click(function () {
+                $.ajax({
+                    url: "/Home/Update",
+                    method: "POST",
+                    data: {
+                        "tablename": "User",
+                        "name": $("#name").val(),
+                        "email": $("#email").val(),
+                        "pass": $("#password").val()
+                    },
+                    success: function (response) {
+                        alert(response);
+                    },
+                    error: function (xhr) {
+                        alert("Update failed");
                     }
                 });
             });

@@ -1,5 +1,5 @@
-﻿using Microsoft.Extensions.Primitives;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
+using System.Text;
 
 namespace INFASS.Models
 {
@@ -14,10 +14,9 @@ namespace INFASS.Models
             for (int i = 0; i < values.Length; i++)
             {
                 val += values[i];
-
                 if (i < values.Length - 1)
                 {
-                    val += ", ";
+                    val += ",";
                 }
             }
 
@@ -26,22 +25,58 @@ namespace INFASS.Models
                 if (int.TryParse(numbers[i], out _))
                 {
                     num += numbers[i];
-
                 }
-
                 else
                 {
-                    num += $"'{numbers[i]}'";
+                    num += "'" + numbers[i] + "'";
                 }
-
                 if (i < numbers.Length - 1)
                 {
-                    num += ", ";
+                    num += ",";
                 }
             }
 
-            return $"INSERT INTO {table} ({val}) VALUES ({num});";
+            return "INSERT INTO" + " " + table + "(" + val + ")" + "\n" +
+                   "VALUES" + "(" + num + ")";
+        }
 
+        public string SelectAll(string tableName)
+        {
+            string sql = "SELECT * FROM" + " " + tableName;
+            return sql;
+        }
+
+        public string Delete(string tableName, string condition)
+        {
+            string sql = "DELETE * FROM" + " " + tableName + "\n" +
+                         "WHERE" + " " + condition;
+            return sql;
+        }
+
+        public string Update(string tableName, string[] numbers, string[] values)
+        {
+            string setclause = "";
+
+            for (int i = 0; i < numbers.Length; i++)
+            {
+                setclause += numbers[i] + " = ";
+                if (int.TryParse(values[i], out _))
+                {
+                    setclause += values[i];
+                }
+                else
+                {
+                    setclause += "'" + values[i] + "'";
+                }
+                if (i < numbers.Length - 1)
+                {
+                    setclause += ",\n";
+                }
+            }
+
+            string output = "UPDATE" + " " + tableName + "\n" +
+                             "SET" + " " + setclause;
+            return output;
         }
     }
 }
